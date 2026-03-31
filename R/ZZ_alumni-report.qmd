@@ -1,0 +1,216 @@
+---
+title: "Survey of Training Alumni 2026"
+format: docx
+editor: visual
+execute:
+  echo: false
+  message: false
+---
+
+```{r setup}
+#| include: false
+library(dplyr)
+library(ggplot2)
+library(here)
+library(scales)
+library(stringr)
+library(tidyr)
+library(knitr)
+
+res <- readRDS(here("survey-results.RDS"))
+tags <- readRDS(here("ministry-tags.RDS"))
+```
+
+## Executive summary
+
+-   18 respondents from among training alumni
+
+-   Almost all were still active in ministry, which varied in form but included evangelism, CYF ministry and chaplaincy.
+
+-   33% of responding trainees had a university degree or equivalent when they began their training.
+
+-   The most useful elements of Church Army training have been:
+
+    -   Equipping for Mission and Evangelism
+
+    -   Theological reflection
+
+    -   Understanding a breadth of theological tradition
+
+    -   Increased confidence
+
+-   Alumni wish they had learned more about:
+
+    -   Working in the Church of England (practically and theologically)
+
+    -   Managing conflict
+
+    -   Evangelistic tools
+
+    -   Working with vulnerable people
+
+-   Not all respondents were able to identify a 'least useful' element of training, but those who did so gave very varied responses.
+
+## Introduction
+
+In early 2026, alumni of Church Army's training program were invited to complete a short survey. The survey asked them:
+
+-   Which aspects of their training they had found most useful since being commissioned.
+
+-   Which aspects of their training they had found least useful.
+
+-   What (if anything) they wished they had learned as part of their training.
+
+-   What their highest qualification had been prior to their Church Army training.
+
+-   The nature of their current ministry.
+
+The survey had 18 respondents. The main findings are presented below.
+
+## Findings
+
+### Current ministry
+
+All but one of the 18 respondents described themselves as actively undertaking Christian ministry. There was considerable breadth of context and ministry, but an emphasis on evangelism:
+
+-   8 out of 18 respondents specified that they were involved in evangelism.
+
+    -   Of these, 4 specified that they were evangelising in deprived contexts.
+
+    -   3 were currently employed by Church Army as front line staff.
+
+-   4 respondents used the word 'chaplaincy' to describe an aspect of their ministry.
+
+-   4 respondents were working with children, youth and/or families.
+
+-   1 respondent was in ordained ministry.
+
+### Previous highest qualification
+
+The table below shows the highest [NVQ level](https://www.gov.uk/what-different-qualification-levels-mean/list-of-qualification-levels) attained by responding alumni prior to their Church Army training. These data are difficult to meaningfully assess in the absence of a meaningful benchmark. However, it is noteworthy that 66% of trainees had not attained the equivalent of a university degree prior to starting their training.
+
+```{r phq_table}
+#| results: "asis"
+res |> 
+  group_by(highest_qualification_level) |> 
+  count() |> 
+  ungroup() |> 
+  complete(highest_qualification_level = 1:7, fill = list(n = 0)) |> 
+  mutate(`%` = label_percent(1)(prop.table(n))) |> 
+  arrange(highest_qualification_level) |> 
+  rename(
+    `NVQ level` = 1
+  ) |> 
+  kable(align = "lll")
+```
+
+### Most useful elements of training
+
+Respondents were asked to list the elements of their training which they had found most useful since being commissioned. The question received a wide variety of responses, but the most commonly occurring themes are tabulated below. For a full table, please see the appendix.
+
+| What was useful?                                      | Count |
+|-------------------------------------------------------|-------|
+| Mission and evangelism                                | 5     |
+| Theological reflection                                | 4     |
+| Theological breadth / understanding church traditions | 4     |
+| Increased confidence                                  | 4     |
+| Placement experience                                  | 3     |
+| Being part of the community                           | 3     |
+| Mission and ministry in context                       | 3     |
+| Wealth of the cross                                   | 2     |
+| Celtic spirituality                                   | 2     |
+| Pioneering leadership                                 | 2     |
+| Islam / Muti faith awareness                          | 2     |
+| Mission entrepeneurship                               | 2     |
+
+### Things alumni wished they had learned
+
+Respondents were asked if there was anything they wished they had learned as part of their training. Once again responses were varied, with a few co-occurrences of common themes. These are grouped under common headings below:
+
+#### Understanding Anglican tradition
+
+-   Using the Common book of prayer (sic.), more on the CofE liturgy cycle and where those traditions come from.
+
+-   I am a first year ordinand... I wished I had learnt more about the diversity in the CofE; what is important to other people and their expression of church.
+
+-   From time to time I now find myself in traditional church contexts, where I sometimes feel out of my depth: should I be waring robes to fit in better? How do I administer the chalice? etc.
+
+#### Working with clergy
+
+-   How to best stand up for, defend and support our clergy when they are facing unjust persecution.
+
+-   The realities of working within a parish(es), managing clergy.
+
+#### Managing conflict
+
+-   ...perhaps conflict resolution, particularly where there is a big division within a community (i.e. not a one-on-one conflict). Or discussion around how to hold a place / position of peace while conflict is happening at close quarters?
+-   I am not good at confrontation and it trips me up every time. Maybe more help with dealing with Christians!
+
+#### Evangelistic tools
+
+-   I loved the times, often outside the classroom, when there were practical and creative demonstrations of exploring faith. I would love to have built up a toolkit of ideas and resources of imaginative ways of sharing Jesus with those who find it difficult to engage and whose interaction is inconsistent.
+-   Tools in evangelism - giving them a go and helping others to.
+
+#### Working with vulnerable people
+
+-   Deliverance vs. mental health.
+-   I would have valued more input around trauma-informed practice and navigating complex statutory systems, as much of my ministry now sits at the intersection of church and community development.
+
+#### Other suggestions
+
+-   Disciple making movements and micro-churches.
+-   Chaplaincy taster.
+-   Working with the other 5-fold as an evangelist - how all the voices interact.
+-   Maybe more independent knowledge of the Bible.
+-   Maybe an opportunity to stay and grow more, or other opportunities for churches to grow their studies to help evangelists.
+-   A session or module on learning to teach... how to teach sessions to church members such as preparing a bible study of lent course...
+-   I do think Envoy should have been offered in year one. I did this training at the end.
+-   Living life full of the Holy Spirit/complete surrender.
+
+### Least useful elements of training
+
+Responses to this question varied widely - no two respondents said the same thing! A lightly curated list of responses is provided below:
+
+-   I sometimes felt that that the learning was centred around equipping evangelists for a CoM, and I had to be creative in thinking how my context 'fitted'. Although much of the learning was transferable, now that we have fewer CoMs I wonder whether the learning needs to reflect a broader diversity of contexts.
+-   An unhelpfully 'un-involved' 2nd year placement
+-   It is an essential element, but the stuff I have least looked at since training has been the 'How to Use the Bible'. Oops!
+-   I think I would have valued deeper engagement with 'how to evangelise positively in a postmodern culture'. In training it felt like \[postmodernism\] was a problem to be resisted (which I found unhelpful and somewhat judgemental), rather than a context in which questions, plurality and the search for meaning are already present. Exploring how the gospel can be articulated with context while allowing space for questioning and personal exploration would be particularly helpful for my ministry context.
+-   Once or twice the training felt overtly 'English', not least the liturgy used at training residentials. It would have been beneficial to me if there had been occasional use of SEC liturgy.
+-   Pioneering mission and evangelism - this was not relevant to my current role.
+-   Worship session because we have others in context who are gifted in this area - but still helpful to have studied it.
+-   Losing my mentor / tutor group / year group cohort support on a regular basis and although I join in with as much as CA can offer I now feel distanced from it.
+
+# Appendix: Most useful parts of training
+
+| What was useful?                                      | Count |
+|-------------------------------------------------------|-------|
+| Mission and evangelism                                | 5     |
+| Theological reflection                                | 4     |
+| Theological breadth / understanding church traditions | 4     |
+| Increased confidence                                  | 4     |
+| Placement experience                                  | 3     |
+| Being part of the community                           | 3     |
+| Mission and ministry in context                       | 3     |
+| Wealth of the cross                                   | 2     |
+| Celtic spirituality                                   | 2     |
+| Pioneering leadership                                 | 2     |
+| Islam / Muti faith awareness                          | 2     |
+| Mission entrepeneurship                               | 2     |
+| Fresh expressions journey                             | 1     |
+| Leadership & project development                      | 1     |
+| Good practise for teaching                            | 1     |
+| Managing change                                       | 1     |
+| Human identity and Evangelism                         | 1     |
+| Critical thinking                                     | 1     |
+| Understanding your calling                            | 1     |
+| Practical theology                                    | 1     |
+| Anglicanism                                           | 1     |
+| The sacraments                                        | 1     |
+| Curating and leading worship                          | 1     |
+| Preachment                                            | 1     |
+| Residentials                                          | 1     |
+| Using the Bible                                       | 1     |
+| Creating new communities                              | 1     |
+| Mission and apologetics in contemporary culture       | 1     |
+| Missional ecclesiology                                | 1     |
+| Up/In/Out/Of                                          | 1     |

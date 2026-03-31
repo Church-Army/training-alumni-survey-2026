@@ -11,6 +11,7 @@ library(dplyr)
 library(janitor)
 library(tinylabels)
 library(vroom)
+library(stringr)
 
 res <-
   vroom(here("training-alumni-survey-results.csv")) |> 
@@ -36,4 +37,38 @@ res <-
   )
 
 res <- select(res, -startTime, -completionTime, -email, -name, -given_name)
+```
+
+```{r format}
+res <-
+  mutate(res,
+         highest_qualification_level = 
+           case_when(
+             str_detect(highest_qualification, "Level 3 NVQ") ~ 3,
+             str_detect(highest_qualification, "Level 4 NVQ") ~ 4,
+             str_detect(highest_qualification, "Level 5 NVQ") ~ 5,
+             highest_qualification == "Bachelor's degree" ~ 6,
+             highest_qualification ==
+               "Certified Accountant qualification" ~ 4,
+             highest_qualification == "GCSE / O levels" ~ 2,
+             highest_qualification == "None of the above" ~ 0,
+             str_detect(highest_qualification, "Master's degree") ~ 7
+           ),
+         .after = highest_qualification)
+```
+
+```{r read_ministry_labels}
+ministry_tags <- 
+  vroom(here("ministry-tags.csv"),
+        col_types = "ccllllll") |> 
+  mutate(
+    across(where(is.logical), \(x) !is.na(x))
+  )
+```
+
+## Save
+
+```{r save}
+saveRDS(res, here("survey-results.RDS"))
+saveRDS(ministry_tags, here("ministry-tags.RDS"))
 ```
