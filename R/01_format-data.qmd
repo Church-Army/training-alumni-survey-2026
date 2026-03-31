@@ -1,0 +1,39 @@
+---
+title: "Format data"
+author: "Dave"
+format: html
+editor: visual
+---
+
+```{r setup}
+library(here)
+library(dplyr)
+library(janitor)
+library(tinylabels)
+library(vroom)
+
+res <-
+  vroom(here("training-alumni-survey-results.csv")) |> 
+  clean_names(case = "small_camel")
+```
+
+```{r rename}
+res <- 
+  rename(
+    res,
+    highest_qualification = 
+      "beforeYouStartedTrainingWithChurchArmyWhatWasTheHighestLevelOfQualificationYouHeld",
+    most_useful_elements = 
+      "whatElementsOfYourTrainingWithChurchArmyHaveYouFoundMostUsefulSinceYouWereCommissioned",
+    least_useful_elements = 
+      "whatElementsOfYourTrainingWithChurchArmyHaveYouFoundLeastUsefulSinceYouWereCommissioned",
+    wish_learned = 
+      "lookingAtYourCurrentMinistryIsThereAnythingYouWishYouHadLearnedInTrainingWithChurchArmy",
+    current_ministry = 
+      "whatSortOfMinistryAreYouCurrentlyDoing",
+    given_name = 
+      "whatIsYourNameYouMayRemainAnonymousIfYouPreferButProvidingYourNameWillGiveUsRicherInsightsIntoTheValueOfChurchArmyTraining"
+  )
+
+res <- select(res, -startTime, -completionTime, -email, -name, -given_name)
+```
